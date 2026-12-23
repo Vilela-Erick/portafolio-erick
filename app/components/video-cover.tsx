@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function VideoCover({ id }: { id: string }) {
+export function VideoCover({ id, thumbnail }: { id: string; thumbnail?: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
@@ -11,10 +11,10 @@ export function VideoCover({ id }: { id: string }) {
         // A remote thumbnail can be unavailable for individual videos.
         // The link remains available independently of the image.
         <img
-          src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
+          src={thumbnail ?? `https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
           alt=""
-          width="320"
-          height="180"
+          width="1280"
+          height="720"
           loading="lazy"
           onError={() => setFailed(true)}
         />

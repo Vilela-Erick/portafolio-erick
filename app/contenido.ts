@@ -1,27 +1,51 @@
-import {
-  siCss, siDocker, siGit, siHtml5, siJavascript, siMysql, siNestjs,
-  siPhp, siPostgresql, siPython, siReact, siTailwindcss, siTypescript,
-  type SimpleIcon,
-} from "simple-icons";
-
 export const profile: {
   photo: string | null;
+  cv: string;
   contact: { label: string; href: string }[];
 } = {
-  photo: null,
-  contact: [],
+  photo: "/erick-vilela.webp",
+  cv: "/cv/Erick-Vilela-CV.pdf",
+  contact: [
+    { label: "Correo", href: "mailto:erickvc813@gmail.com" },
+    { label: "GitHub", href: "https://github.com/Vilela-Erick" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/erick-vilela-ba2b27303/",
+    },
+  ],
 };
 
-export const project = {
-  href: "/proyectos/gesadmen-solvencias",
-  title: "GESADMEN · Módulo de solvencias",
-  description: "Emisión de certificados, historial de consultas y descargas en PDF para el Cuerpo de Bomberos de Montecristi.",
-  image: "/proyectos/solvencias/emision.png",
-  technologies: ["Laravel", "Filament", "PHP", "MySQL"],
-};
+export const projects = [
+  {
+    href: "/proyectos/gesadmen-solvencias",
+    title: "GESADMEN · Módulo de solvencias",
+    name: "GESADMEN",
+    description:
+      "Emisión, consulta y descarga de certificados de solvencia para el Cuerpo de Bomberos de Montecristi.",
+    image: "/proyectos/solvencias/portada.webp",
+    imageAlt: "Certificados de solvencia: Laravel, Filament y PDF",
+    width: 1280,
+    height: 720,
+    technologies: ["Laravel", "Filament", "PHP", "MySQL"],
+  },
+  {
+    href: "/proyectos/inwu",
+    title: "InWU · Planificación inteligente de proyectos",
+    name: "InWU",
+    description:
+      "Aplicación Full Stack que transforma diseños de interfaz en planes de desarrollo, asignando tareas según las habilidades y disponibilidad del equipo.",
+    image: "/proyectos/inwu/landing.webp",
+    imageBackground: "#171c17",
+    imageAlt: "Página de inicio de InWU, con un diseño de interfaz y su plan de desarrollo",
+    width: 1600,
+    height: 737,
+    technologies: ["React", "TypeScript", "PostgreSQL", "Supabase"],
+  },
+];
 
 export type Video = {
   id: string;
+  thumbnail?: string;
   title: string;
   description: string;
   category: string;
@@ -31,63 +55,77 @@ export type Video = {
 
 export const videos: Video[] = [
   {
+    id: "r-9rmna4-ug",
+    thumbnail: "/videos/devops.webp",
+    title: "DevOps End-to-End: Docker, GitHub Actions, Supabase y despliegue continuo en Vercel",
+    description:
+      "Integro Docker, GitHub Actions y Supabase en un flujo de integración y despliegue continuo con Vercel.",
+    category: "DevOps",
+    topics: ["Docker", "GitHub Actions", "Supabase", "Vercel", "CI/CD"],
+    featured: true,
+  },
+  {
     id: "b6TDUG_adBc",
+    thumbnail: "/videos/docker.webp",
     title: "Cómo contenerizo un servidor NestJS con Docker",
-    description: "Preparo los archivos de configuración, construyo la imagen y compruebo que el servidor funciona dentro del contenedor.",
+    description:
+      "Preparo los archivos de configuración, construyo la imagen y compruebo que el servidor funciona dentro del contenedor.",
     category: "Infraestructura",
     topics: ["Docker", "NestJS", "Contenedores"],
     featured: true,
   },
   {
     id: "oCsPq8ZJHeo",
+    thumbnail: "/videos/scrum.webp",
     title: "Cómo aplicaría Scrum al desarrollo de un producto",
-    description: "Explico cómo organizaría el trabajo de un equipo durante el desarrollo de un producto con Scrum.",
+    description:
+      "Explico cómo organizaría el trabajo de un equipo durante el desarrollo de un producto con Scrum.",
     category: "Gestión de producto",
     topics: ["Scrum", "Agilidad"],
     featured: true,
   },
 ];
 
-type Level = 1 | 2 | 3;
-type Technology = { name: string; icon?: SimpleIcon; level?: Level; percentage?: number; evidence?: string };
-type TechnologyGroup = { name: string; items: Technology[] };
+export type Technology = { name: string; icon: string };
 
-export const levels = { 1: "En aprendizaje", 2: "Uso práctico", 3: "Uso frecuente" };
+export type TechnologyGroup = {
+  id: string;
+  name: string;
+  symbol: string;
+  items: Technology[];
+};
 
 export const technologies: TechnologyGroup[] = [
   {
-    name: "Frontend",
+    id: "principal",
+    name: "Stack principal",
+    symbol: "m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16",
     items: [
-      { name: "React", icon: siReact, percentage: 95 },
-      { name: "JavaScript", icon: siJavascript, percentage: 95 },
-      { name: "HTML5", icon: siHtml5, percentage: 95 },
-      { name: "CSS3", icon: siCss, percentage: 95 },
-      { name: "Tailwind CSS", icon: siTailwindcss, percentage: 95 },
+      { name: "NestJS", icon: "nestjs" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "Python", icon: "python" },
+      { name: "React", icon: "react" },
+      { name: "HTML5", icon: "html5" },
+      { name: "CSS3", icon: "css3" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Docker", icon: "docker" },
     ],
   },
   {
-    name: "Backend y lenguajes",
+    id: "complementarias",
+    name: "Tecnologías complementarias",
+    symbol: "M3 8h18v12H3zM8 8V4h8v4M3 13h18m-9 0v2",
     items: [
-      { name: "NestJS", icon: siNestjs, level: 2, evidence: "/biblioteca-tecnica#b6TDUG_adBc" },
-      { name: "TypeScript", icon: siTypescript },
-      { name: "Python", icon: siPython, percentage: 50 },
-      { name: "PHP", icon: siPhp, level: 2, evidence: project.href },
-    ],
-  },
-  {
-    name: "Bases de datos",
-    items: [
-      { name: "PostgreSQL", icon: siPostgresql, percentage: 75 },
-      { name: "MySQL", icon: siMysql, percentage: 30, evidence: project.href },
-      { name: "SQL", percentage: 75 },
-    ],
-  },
-  {
-    name: "Herramientas",
-    items: [
-      { name: "Git", icon: siGit, percentage: 90 },
-      { name: "Docker", icon: siDocker, level: 2, evidence: "/biblioteca-tecnica#b6TDUG_adBc" },
-      { name: "IA", percentage: 50 },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "SQL", icon: "sql" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "PHP", icon: "php" },
+      { name: "Laravel", icon: "laravel" },
     ],
   },
 ];

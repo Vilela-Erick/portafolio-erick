@@ -1,0 +1,226 @@
+body:has(> .inwu-caso) {
+  --fondo-claro: #151915;
+  --oscuro: #151915;
+  --oscuro-secundario: #20271f;
+  --superficie: #20271f;
+  --tinta: #f3f4ea;
+  --muted: #b8c1af;
+  --linea: #465343;
+  --azul: #d9fa76;
+  --azul-brillante: #d9fa76;
+  --inwu-superficie-activa: #303a2e;
+  --inwu-secundario: #78836c;
+  --inwu-acento-hover: #e5fc9e;
+  color: var(--tinta);
+  background: var(--fondo-claro);
+  color-scheme: dark;
+}
+body:has(> .inwu-caso) :is(.sitio-header, .sitio-footer) {
+  color: var(--tinta);
+  background: var(--oscuro-secundario);
+  border-color: var(--linea);
+}
+body:has(> .inwu-caso) .sitio-marca {
+  color: var(--tinta);
+}
+body:has(> .inwu-caso) .sitio-nav nav a:not(.nav-cv),
+body:has(> .inwu-caso) .pie-contenido :is(p, small) {
+  color: var(--muted);
+}
+body:has(> .inwu-caso) .sitio-nav nav a:not(.nav-cv):hover {
+  color: var(--azul);
+}
+body:has(> .inwu-caso) :is(.nav-cv, .salto) {
+  color: var(--fondo-claro);
+  background: var(--azul);
+  border-color: var(--azul);
+}
+body:has(> .inwu-caso) .nav-cv:hover {
+  background: var(--inwu-acento-hover);
+  border-color: var(--inwu-acento-hover);
+}
+body:has(> .inwu-caso) .nav-movil :is(summary, nav) {
+  border-color: var(--linea);
+}
+body:has(> .inwu-caso) :focus-visible {
+  outline-color: var(--azul);
+}
+.inwu-caso .caso-regreso:hover {
+  color: var(--inwu-acento-hover);
+}
+.inwu-caso .enlace-texto {
+  color: var(--azul);
+}
+.inwu-caso .caso-tecnologias li {
+  color: var(--tinta);
+  background: var(--superficie);
+  border-color: var(--linea);
+}
+.inwu-caso .caso-carrusel button {
+  color: var(--azul);
+  background: var(--superficie);
+  border-color: var(--linea);
+}
+.inwu-caso .caso-carrusel button:hover {
+  color: var(--inwu-acento-hover);
+  background: var(--inwu-superficie-activa);
+  border-color: var(--inwu-secundario);
+}
+.inwu-caso .caso-modal-capturas {
+  color: var(--tinta);
+}
+.inwu-caso .caso-modal-capturas :focus-visible {
+  outline-color: var(--azul);
+}
+.inwu-caso .caso-resumen {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.8rem, 3.6vw, 3.5rem);
+  padding-block: clamp(2.25rem, 4vw, 3.75rem);
+}
+.inwu-caso .caso-intro h1 {
+  font-size: clamp(2.35rem, 3.65vw, 3.6rem);
+}
+.inwu-caso .caso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin-top: 1.35rem;
+}
+.inwu-caso .caso-acciones a {
+  min-height: 44px;
+}
+.inwu-capturas .caso-carrusel-marco {
+  aspect-ratio: 4 / 3;
+  background: #171c17;
+}
+.inwu-caso .caso-contexto-seccion,
+.inwu-caso .caso-flujo,
+.inwu-caso .caso-notas-seccion,
+.inwu-caso .inwu-seccion {
+  padding-block: clamp(1.7rem, 3vw, 2.65rem);
+}
+.inwu-caso .inwu-seccion {
+  border-top: 1px solid var(--linea);
+  scroll-margin-top: 1rem;
+}
+.inwu-caso p.inwu-introduccion,
+.inwu-caso p.inwu-nota {
+  max-width: 80ch;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.inwu-caso p.inwu-introduccion {
+  margin: 0 0 1.35rem;
+  font-size: 1.06rem;
+}
+.inwu-caso p.inwu-nota {
+  margin: 0.9rem 0 0;
+  font-size: 0.89rem;
+}
+.inwu-caso .caso-notas {
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+}
+.inwu-caso .caso-nota {
+  padding: 0.15rem 0 0.7rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.inwu-diagrama {
+  max-width: 1060px;
+  margin-inline: auto;
+}
+.inwu-diagrama .caso-carrusel-marco {
+  aspect-ratio: auto;
+  background: var(--fondo-claro);
+}
+.inwu-diagrama .caso-carrusel-marco img {
+  height: auto;
+}
+.inwu-diagrama .caso-carrusel-barra {
+  justify-content: flex-end;
+}
+.inwu-caso .caso-modal-capturas .caso-carrusel-contador,
+.inwu-caso .caso-modal-capturas p {
+  color: var(--muted);
+}
+.inwu-validaciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.25rem);
+}
+.inwu-validaciones > div {
+  min-width: 0;
+}
+.inwu-caso .inwu-validaciones h3,
+.inwu-caso .inwu-evidencias h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.inwu-metricas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.15rem;
+  margin: 0;
+}
+.inwu-metricas div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: 0.25rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--linea);
+}
+.inwu-metricas dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.inwu-metricas dd {
+  margin: 0;
+  color: var(--azul);
+  font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.inwu-caso .inwu-validaciones p,
+.inwu-caso .inwu-evidencias p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+.inwu-evidencias {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+.inwu-evidencias .caso-carrusel-marco {
+  background: #0c0c0c;
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 960px) {
+  .inwu-caso .caso-resumen,
+  .inwu-evidencias {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inwu-caso .caso-intro h1 {
+    font-size: clamp(2.3rem, 5.6vw, 3.2rem);
+  }
+}
+@media (max-width: 620px) {
+  .inwu-caso .caso-intro h1 {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+  }
+  .inwu-validaciones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inwu-caso .caso-notas {
+    gap: 1rem;
+  }
+}

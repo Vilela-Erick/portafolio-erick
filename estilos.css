@@ -346,6 +346,15 @@ button:hover {
     flex-wrap: wrap;
   }
 }
+.diapositiva-captura {
+  display: none;
+  scroll-margin-top: 1rem;
+}
+.diapositiva-captura:target,
+.recorrido-capturas:not(:has(> .diapositiva-captura:target))
+  > .diapositiva-captura:first-child {
+  display: block;
+}
 .galeria {
   display: contents;
 }
@@ -493,8 +502,6 @@ button:hover {
   max-width: 1120px;
   margin-top: 0.75rem;
   text-align: center;
-}
-#captura-posicion {
   color: #515b67;
   font-size: 0.9rem;
 }

@@ -7,7 +7,7 @@ export function VideoEntry({ video }: { video: Video }) {
   return (
     <article className="video-fila" id={video.id}>
       <a className="video-imagen-enlace" href={href} aria-label={`Ver en YouTube: ${video.title}`}>
-        <VideoCover id={video.id} />
+        <VideoCover id={video.id} thumbnail={video.thumbnail} />
       </a>
       <div className="video-texto">
         <h3><a href={href}>{video.title}</a></h3>

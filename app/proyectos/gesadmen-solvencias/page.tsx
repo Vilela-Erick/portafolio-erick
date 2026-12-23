@@ -1,146 +1,152 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { siLaravel, siPhp } from "simple-icons";
+import { siFilament, siLaravel, siMysql, siPhp } from "simple-icons";
+import { CasoEstudio } from "../../components/caso-estudio";
+import { DetalleCaso } from "../../components/detalle-caso";
 import { GaleriaSolvencias } from "./galeria";
 
 export const metadata: Metadata = {
   title: "GESADMEN · Módulo de solvencias",
-  description: "Caso de proyecto sobre la emisión y consulta de certificados de solvencia en GESADMEN.",
+  description:
+    "Módulo de solvencias de GESADMEN: emisión, consulta y descarga de certificados de solvencia para el Cuerpo de Bomberos de Montecristi.",
 };
 
 export default function SolvenciasPage() {
   return (
-    <main id="contenido" className="caso-proyecto">
-      <div className="marco caso-navegacion">
-        <Link className="regreso" href="/#proyectos">‹ Proyectos</Link>
-        <nav aria-label="Secciones del caso">
-          <a href="#solvencias">Historial</a>
-          <a href="#emision">Emisión</a>
-          <a href="#stack">Stack</a>
-        </nav>
-      </div>
-      <section className="portada" aria-labelledby="titulo">
-        <p className="sobrelinea">
-          GESADMEN <span>·</span> SISTEMA DE RECAUDACIÓN - 2026
-        </p>
-        <h1 id="titulo">Módulo de certificados de solvencia</h1>
-        <p className="introduccion">
-          Desarrollé funciones para emitir certificados y consultar su historial
-          para el Cuerpo de Bomberos de Montecristi.
-        </p>
-        <div className="resumen-tecnico">
-          <span className="herramienta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={siLaravel.path} /></svg>Laravel</span>
-          <span className="herramienta">Filament</span>
-          <span className="herramienta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={siPhp.path} /></svg>PHP</span>
-        </div>
-      </section>
-
-      <section
-        className="experiencia"
+    <CasoEstudio
+      identificador="Caso de estudio"
+      categoria="Recaudación del Cuerpo de Bomberos de Montecristi · 2026"
+      titulo="Módulo de solvencias de GESADMEN"
+      descripcion="Emisión, consulta y descarga de certificados de solvencia."
+      contexto="GESADMEN es la aplicación de recaudación del Cuerpo de Bomberos de Montecristi. Me encargué del desarrollo de su módulo de solvencias, desde el formulario de emisión hasta la generación del PDF. GESADMEN está migrando de sus computadoras locales a la web; el módulo forma parte de ese proceso y todavía no está desplegado."
+      tecnologias={[siLaravel, siFilament, siPhp, siMysql]}
+      galeria={<GaleriaSolvencias />}
+      enlaces={[
+        { href: "#emision", label: "Cómo funciona" },
+        { href: "#solvencias", label: "Historial" },
+        { href: "#detalle-emision", label: "Emisión" },
+        { href: "#stack", label: "Stack" },
+      ]}
+      notas={[
+        {
+          titulo: "Validación en el servidor",
+          descripcion:
+            "El formulario no basta: aunque la petición llegue manipulada, el servicio rechaza predios que no son del contribuyente o que no se pueden certificar, y pagos cuyo total no coincide con el valor del certificado.",
+        },
+        {
+          titulo: "Emisión en una sola transacción",
+          descripcion:
+            "Emitir un certificado crea el comprobante, el certificado, los predios y las formas de pago. Todo se guarda en una transacción: si algo falla, no queda nada. El historial solo muestra emisiones completas.",
+        },
+      ]}
+      pasos={[
+        {
+          titulo: "Formulario",
+          descripcion:
+            "Recaudación registra al contribuyente, el tipo de trámite, los predios, el punto de emisión y la forma de pago.",
+        },
+        {
+          titulo: "Validación",
+          descripcion:
+            "El servidor valida los predios y el pago, obtiene el número del comprobante y arma la leyenda según el tipo de trámite.",
+        },
+        {
+          titulo: "Registro",
+          descripcion:
+            "Comprobante, certificado, predios y pagos se guardan juntos.",
+        },
+        {
+          titulo: "PDF",
+          descripcion:
+            "Desde el historial, Reimprimir recupera los datos guardados y genera el certificado en PDF con Blade y Dompdf.",
+        },
+      ]}
+    >
+      <DetalleCaso
         id="solvencias"
-        aria-labelledby="titulo-solvencias"
+        titulo="Consulta por identificación"
       >
-        <div className="seccion-cabecera">
-          <p className="sobrelinea">MI EXPERIENCIA <span>·</span> SOLVENCIAS</p>
-          <h2 id="titulo-solvencias">Consultar certificados registrados</h2>
-          <p>
-            Documenté cómo se organiza el historial y cómo la búsqueda conecta
-            cada certificado con la persona a la que corresponde.
-          </p>
-        </div>
-        <div className="experiencia-cuerpo">
-          <div className="nota">
-            <div>
-              <p className="sobrelinea">QUÉ PERMITE HACER</p>
-              <p>
-                Buscar certificados por identificación y revisar quién los
-                recibió y si siguen activos o fueron anulados.
-              </p>
-            </div>
-          </div>
-          <div className="explicacion">
-            <p className="sobrelinea">CÓMO FUNCIONA</p>
-            <p>
-              Cuando el usuario aplica el filtro, Filament pasa el texto a la
-              consulta de Laravel. Con Eloquent, la consulta parte del
-              certificado, sigue la relación con el comprobante y llega a la
-              identificación del contribuyente. La base de datos devuelve las
-              coincidencias parciales y Filament las muestra en el historial.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="evidencias" id="emision" aria-labelledby="titulo-evidencias">
-        <div className="seccion-cabecera evidencias-cabecera">
-          <p className="sobrelinea">RECORRIDO DEL MÓDULO</p>
-          <h2 id="titulo-evidencias">De la emisión al certificado</h2>
-          <p>La emisión empieza en Filament. Laravel valida y guarda los datos. El documento se puede descargar desde el historial cuando se necesita.</p>
-        </div>
-        <ol className="pasos-emision">
-          <li>
-            <strong>Completar el formulario.</strong>
-            Filament recoge el contribuyente, el tipo de trámite, los predios, el punto de emisión y los datos del pago.
-          </li>
-          <li>
-            <strong>Registrar la emisión.</strong>
-            El servicio de Laravel verifica que los predios seleccionados puedan certificarse y pertenezcan al contribuyente. Después obtiene el número del comprobante y arma la leyenda según el tipo de trámite.
-          </li>
-          <li>
-            <strong>Descargar el certificado.</strong>
-            El nuevo registro aparece en el historial. Al seleccionar «Reimprimir», Laravel recupera los datos guardados, los coloca en una plantilla Blade y usa Dompdf para generar el archivo.
-          </li>
-        </ol>
-        <GaleriaSolvencias />
-        <div className="detalle-emision">
-          <h3>Guardar la emisión como una sola operación</h3>
-          <p>
-            Una emisión crea varios registros relacionados. El servicio guarda el
-            comprobante, el certificado, los datos de los predios y las formas de
-            pago dentro de una misma transacción. Si ocurre un error durante el
-            guardado, Laravel revierte los cambios de esa operación. Así el
-            historial muestra emisiones completas.
-          </p>
+        <p>
+          El historial permite filtrar por identificación del contribuyente. El
+          filtro no busca un certificado suelto: parte del certificado, sigue la
+          relación con su comprobante y llega a la identificación. Así se ve de
+          una vez quién recibió el certificado y si sigue activo o fue anulado.
+        </p>
+        <p>
+          Filament convierte el texto del filtro en una consulta de Eloquent que
+          hace ese recorrido entre tablas. La base de datos devuelve las
+          coincidencias parciales y Filament las muestra en el historial.
+        </p>
+      </DetalleCaso>
 
-          <h3>Pruebas del módulo</h3>
-          <ul>
-            <li>El formulario lista los predios que se pueden certificar.</li>
-            <li>El servicio rechaza predios de otro contribuyente y pagos cuyo total difiere del valor del certificado.</li>
-            <li>Las pruebas de permisos comprueban que el personal de recaudación puede consultar y emitir certificados. La anulación queda reservada al perfil administrador.</li>
-          </ul>
-        </div>
-      </section>
-      <section className="evidencias stack" id="stack" aria-labelledby="titulo-stack">
-        <div className="seccion-cabecera evidencias-cabecera">
-          <h2 id="titulo-stack">Stack y dependencias</h2>
-          <p>Estas son las herramientas que usé para construir el formulario, consultar el historial y generar los certificados.</p>
-        </div>
-        <dl className="ficha-stack">
+      <DetalleCaso
+        id="detalle-emision"
+        titulo="Emisión: permisos y pruebas"
+      >
+        <h3>Permisos por perfil</h3>
+        <p>
+          Recaudación puede consultar y emitir certificados. La anulación queda
+          reservada al perfil administrador.
+        </p>
+        <h3>Pruebas del módulo</h3>
+        <ul>
+          <li>
+            El formulario lista únicamente los predios que se pueden
+            certificar.
+          </li>
+          <li>
+            El servicio rechaza predios de otro contribuyente y pagos cuyo
+            total no coincide con el valor del certificado.
+          </li>
+          <li>
+            Las pruebas de permisos comprueban que Recaudación puede consultar
+            y emitir, y que anular queda solo para administrador.
+          </li>
+        </ul>
+      </DetalleCaso>
+
+      <DetalleCaso id="stack" titulo="Stack y qué hace cada pieza">
+        <dl className="caso-stack">
           <div>
-            <dt>PHP 8.3+ y Laravel 13</dt>
-            <dd><code>laravel/framework</code> 13.43.0. Organicé las reglas de emisión en un servicio y usé Eloquent para consultar las relaciones entre certificados, comprobantes y contribuyentes.</dd>
+            <dt>PHP 8.3 y Laravel 13</dt>
+            <dd>
+              <code>laravel/framework</code> 13.43.0. Laravel contiene el
+              servicio de emisión; Eloquent hace las consultas y relaciones
+              entre certificados, comprobantes y contribuyentes.
+            </dd>
           </div>
           <div>
             <dt>Filament 5 y Livewire 4</dt>
-            <dd><code>filament/filament</code> 5.12.0 y <code>livewire/livewire</code> 4.4.9. Filament proporciona el formulario de emisión y el historial con sus filtros. Livewire es la dependencia de Filament que comunica los cambios de la interfaz con Laravel.</dd>
+            <dd>
+              <code>filament/filament</code> 5.12.0 y{" "}
+              <code>livewire/livewire</code> 4.4.9. Filament provee el
+              formulario de emisión y el historial con filtros; Livewire
+              comunica la interfaz con Laravel.
+            </dd>
           </div>
           <div>
             <dt>MySQL</dt>
-            <dd>La base de datos configurada para el proyecto. Los certificados, los comprobantes y los predios asociados se guardan en tablas relacionadas.</dd>
+            <dd>
+              Certificados, comprobantes, predios y pagos se guardan en tablas
+              relacionadas.
+            </dd>
           </div>
           <div>
             <dt>Blade y Dompdf</dt>
-            <dd><code>barryvdh/laravel-dompdf</code> 3.1.2. La plantilla Blade organiza los datos del certificado y Dompdf la convierte en un PDF descargable.</dd>
+            <dd>
+              <code>barryvdh/laravel-dompdf</code> 3.1.2. La plantilla Blade
+              organiza los datos del certificado y Dompdf la convierte en un
+              PDF descargable.
+            </dd>
           </div>
           <div>
-            <dt>Tailwind CSS 4 y Vite 8</dt>
-            <dd>Son parte de la base del proyecto. Tailwind CSS se usa para los estilos y Vite compila los recursos del frontend.</dd>
-          </div>
-          <div>
-            <dt>Composer y PHPUnit 12</dt>
-            <dd>Composer gestiona las dependencias de PHP. El módulo incluye pruebas con <code>phpunit/phpunit</code> 12.5.45 para el formulario, la lógica de emisión y los permisos.</dd>
+            <dt>Tailwind CSS 4, Vite 8, Composer y PHPUnit 12</dt>
+            <dd>
+              Estilos, compilación, dependencias de PHP y las pruebas del
+              módulo.
+            </dd>
           </div>
         </dl>
-      </section>
-    </main>
+      </DetalleCaso>
+    </CasoEstudio>
   );
 }
