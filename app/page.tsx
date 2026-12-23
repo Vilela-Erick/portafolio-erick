@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GrupoTecnologia } from "./components/grupo-tecnologia";
 import { Icono, type IconName } from "./components/icono";
+import { SelectorCV } from "./components/selector-cv";
 import { VideoCover } from "./components/video-cover";
 import { profile, projects, technologies, videos } from "./contenido";
 
@@ -70,9 +71,7 @@ export default function HomePage() {
               <Link href="#proyectos" className="accion-primaria">
                 Ver mis proyectos <Icono nombre="flecha" size={17} />
               </Link>
-              <a href={profile.cv} className="accion-secundaria" download>
-                <Icono nombre="descarga" size={17} /> Descargar CV
-              </a>
+              <SelectorCV cv={profile.cv} />
             </div>
             <ul className="perfil-redes" aria-label="Enlaces de contacto">
               {contacts.map(({ label, href }) => (

@@ -1,10 +1,15 @@
+export type Curriculum = { es: string; en: string };
+
 export const profile: {
   photo: string | null;
-  cv: string;
+  cv: Curriculum;
   contact: { label: string; href: string }[];
 } = {
   photo: "/erick-vilela.webp",
-  cv: "/cv/Erick-Vilela-CV.pdf",
+  cv: {
+    es: "/cv/Erick-Vilela_CV-ES.pdf",
+    en: "/cv/Erick-Vilela_CV-EN.pdf",
+  },
   contact: [
     { label: "Correo", href: "mailto:erickvc813@gmail.com" },
     { label: "GitHub", href: "https://github.com/Vilela-Erick" },

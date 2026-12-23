@@ -39,7 +39,7 @@ body:has(> .inwu-caso) .nav-cv:hover {
   background: var(--inwu-acento-hover);
   border-color: var(--inwu-acento-hover);
 }
-body:has(> .inwu-caso) .nav-movil :is(summary, nav) {
+body:has(> .inwu-caso) .nav-movil > :is(summary, nav) {
   border-color: var(--linea);
 }
 body:has(> .inwu-caso) :focus-visible {

@@ -237,6 +237,49 @@
   border-color: #b8d3ff;
   background: #ffffff12;
 }
+.selector-cv {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+}
+.selector-cv > summary {
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.selector-cv > summary::-webkit-details-marker {
+  display: none;
+}
+.selector-cv[open] .selector-cv-flecha {
+  transform: rotate(180deg);
+}
+.selector-cv-opciones {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 3;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid #6a83ad73;
+  border-radius: 0.55rem;
+  background: var(--oscuro-secundario);
+}
+.selector-cv-opciones a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.3rem;
+  color: #edf4ff;
+  font-size: 0.89rem;
+  text-decoration: none;
+}
+.selector-cv-opciones a:hover {
+  background: #ffffff12;
+  color: #fff;
+}
 .perfil-visual {
   position: relative;
   width: min(100%, 370px);
@@ -620,7 +663,7 @@ a:hover .video-play {
   .nav-movil {
     display: block;
   }
-  .nav-movil summary {
+  .nav-movil > summary {
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -632,7 +675,7 @@ a:hover .video-play {
     list-style: none;
     font-weight: 600;
   }
-  .nav-movil summary::-webkit-details-marker {
+  .nav-movil > summary::-webkit-details-marker {
     display: none;
   }
   .nav-movil nav {
@@ -650,8 +693,12 @@ a:hover .video-play {
   .nav-movil:not([open]) nav {
     display: none;
   }
-  .nav-movil .nav-cv {
+  .nav-movil .selector-cv {
     justify-self: start;
+  }
+  .nav-movil .selector-cv-opciones {
+    position: static;
+    margin-top: 0.4rem;
   }
   .perfil {
     gap: 2rem;
@@ -687,7 +734,8 @@ a:hover .video-play {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max-content));
   }
-  .hero .perfil-acciones a {
+  .hero .perfil-acciones > a,
+  .hero .selector-cv > summary {
     padding-inline: 0.7rem;
   }
   .video-destacado {

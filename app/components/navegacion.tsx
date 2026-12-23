@@ -2,8 +2,10 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import type { Curriculum } from "../contenido";
+import { SelectorCV } from "./selector-cv";
 
-export function Navegacion({ cv, hasContact }: { cv: string; hasContact: boolean }) {
+export function Navegacion({ cv, hasContact }: { cv: Curriculum; hasContact: boolean }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
   const links = (
@@ -12,7 +14,7 @@ export function Navegacion({ cv, hasContact }: { cv: string; hasContact: boolean
       <Link href="/#tecnologias">Tecnologías</Link>
       <Link href="/biblioteca-tecnica">Biblioteca técnica</Link>
       {hasContact && <Link href="/#contacto">Contacto</Link>}
-      <a className="accion-primaria nav-cv" href={cv} download>Descargar CV</a>
+      <SelectorCV cv={cv} navbar />
     </>
   );
 
